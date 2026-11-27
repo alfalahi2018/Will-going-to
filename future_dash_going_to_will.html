@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Dash — Going to & Will</title>
+<style>
+:root{--navy:#17264c;--blue:#3c70b7;--coral:#ff805f;--gold:#ffd45c;--mint:#64d8ba;--ink:#17213a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#d9edff,#fff0e9);color:var(--ink);min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--navy);color:white}
+.brand{font-weight:1000;letter-spacing:.5px;font-size:clamp(18px,3vw,27px)}.brand span{color:var(--gold)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#ffffff20;border:1px solid #ffffff40;padding:7px 12px;border-radius:20px;font-weight:800}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:16px}
+.game{background:#fff;border-radius:24px;box-shadow:0 12px 35px #23345c20;overflow:hidden;position:relative}
+.scene{height:440px;position:relative;overflow:hidden;background:linear-gradient(#86d6f4 0 42%,#b6e8d5 42% 58%,#8dd6c1 58%);perspective:600px}
+.sun{position:absolute;right:9%;top:8%;width:70px;height:70px;border-radius:50%;background:#ffe48a;box-shadow:0 0 35px #fff5a8}
+.cloud{position:absolute;top:15%;left:12%;font-size:44px;opacity:.8}.cloud.c2{left:65%;top:25%;font-size:34px}
+.city{position:absolute;bottom:39%;left:0;width:100%;height:100px;display:flex;align-items:end;justify-content:space-around;opacity:.6}
+.city i{display:block;width:8%;background:#5d9bb1;border-radius:7px 7px 0 0}.city i:nth-child(1){height:60%}.city i:nth-child(2){height:90%}.city i:nth-child(3){height:70%}.city i:nth-child(4){height:100%}.city i:nth-child(5){height:55%}.city i:nth-child(6){height:80%}
+.track{position:absolute;bottom:-8%;left:10%;width:80%;height:62%;background:linear-gradient(90deg,#58647e,#293b61 50%,#58647e);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)}
+.laneLine{position:absolute;bottom:0;height:60%;width:2px;background:#ffffff9c;transform-origin:bottom;z-index:2}
+.laneLine.l{left:43%;transform:rotate(10deg)}.laneLine.r{right:43%;transform:rotate(-10deg)}
+.runner{position:absolute;z-index:5;bottom:9%;left:50%;transform:translateX(-50%);font-size:76px;filter:drop-shadow(0 8px 3px #15234255);transition:left .18s,bottom .2s}
+.runner.jump{bottom:30%}.runner.slide{transform:translateX(-50%) scaleY(.55);bottom:7%}
+.gate{position:absolute;z-index:4;bottom:29%;width:27%;min-height:74px;border:4px solid #fff;border-radius:18px;background:#fff;color:var(--navy);font-size:clamp(12px,1.7vw,17px);font-weight:1000;padding:10px 5px;box-shadow:0 7px 0 #17264c35;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;transition:transform .2s,background .2s}
+.gate:nth-of-type(1){left:4%}.gate:nth-of-type(2){left:36.5%}.gate:nth-of-type(3){right:4%}
+.gate small{display:block;font-size:10px;color:#77809a}
+.sceneHud{position:absolute;z-index:8;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.tag{background:#fffdf0eF;border-radius:12px;padding:7px 11px;font-weight:900;font-size:13px}
+.question{padding:17px 20px 10px;text-align:center}.level{color:#e16e50;font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+#question{font-size:clamp(19px,2.7vw,27px);font-weight:950;margin:5px 0 3px;min-height:64px}
+.hint{font-size:13px;color:#64708b}
+.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:12px}
+button{border:0;border-radius:14px;padding:12px 16px;font-weight:900;font-size:15px;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 4px 0 #244b83;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #244b83}button.secondary{background:#edf3ff;color:var(--navy);box-shadow:0 4px 0 #c7d6ed}button.gold{background:var(--coral);box-shadow:0 4px 0 #c75b43}
+.side{display:flex;flex-direction:column;gap:14px}.panel{background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 35px #23345c20}
+.panel h2{margin:0 0 8px;font-size:19px}.feedback{min-height:100px;border-radius:15px;background:#f2f6ff;padding:13px;font-weight:700;line-height:1.45}
+.feedback.good{background:#e2fff4;color:#17684e}.feedback.bad{background:#fff0e9;color:#a3422d}
+.legend{display:grid;gap:8px;font-size:14px}.legend div{display:flex;gap:9px;align-items:center}.dot{width:12px;height:12px;border-radius:50%;background:var(--mint)}
+.progress{height:11px;background:#e8edf7;border-radius:10px;overflow:hidden;margin:9px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#64d8ba,#ffd45c);transition:width .3s}
+.overlay{position:absolute;inset:0;background:#142344df;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;color:white;text-align:center}
+.modal{max-width:480px}.modal h1{font-size:clamp(30px,5vw,48px);margin:0 0 8px}.modal p{line-height:1.5}.modal .big{font-size:54px}
+.hidden{display:none!important}.footer{text-align:center;color:#65708a;font-size:12px;padding:8px 10px 14px}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:10px}.scene{height:390px}.side{display:grid;grid-template-columns:1fr 1fr}.panel:last-child{grid-column:1/-1}}
+@media(max-width:500px){header{padding:10px}.stats{gap:4px}.pill{font-size:12px;padding:6px 8px}.scene{height:340px}.runner{font-size:62px}.gate{bottom:29%;min-height:65px;padding:6px 3px}.side{display:flex}.question{padding:13px 12px 5px}}
+</style>
+</head>
+<body>
+<header><div class="brand">🏃 FUTURE <span>DASH!</span></div><div class="stats"><div class="pill">⭐ <b id="score">0</b></div><div class="pill">🪙 <b id="coins">0</b></div><div class="pill">❤️ <b id="lives">3</b></div></div></header>
+<main>
+<section class="game">
+ <div class="scene" id="scene">
+  <div class="sun"></div><div class="cloud">☁️</div><div class="cloud c2">☁️</div>
+  <div class="city"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="track"></div><div class="laneLine l"></div><div class="laneLine r"></div>
+  <div class="sceneHud"><div class="tag" id="roundTag">ROUND 1 / 15</div><div class="tag">⬅️ ➡️ Choose a lane</div></div>
+  <div class="gate" id="gate0">Answer A</div><div class="gate" id="gate1">Answer B</div><div class="gate" id="gate2">Answer C</div>
+  <div class="runner" id="runner">🏃🏻‍♀️</div>
+  <div class="overlay" id="startScreen"><div class="modal"><div class="big">🏃🏻‍♀️🌈</div><h1>FUTURE DASH!</h1><p>Run through the correct answer gate! Learn when to use <b>going to</b> and <b>will</b>.</p><p>Use <b>← →</b> or tap a lane. Jump with <b>↑</b> and slide with <b>↓</b> for fun!</p><button class="gold" id="startBtn">START RUNNING ▶</button></div></div>
+  <div class="overlay hidden" id="endScreen"><div class="modal"><div class="big">🏆✨</div><h1>RUN COMPLETE!</h1><p id="finalText"></p><button id="againBtn">PLAY AGAIN ↻</button></div></div>
+ </div>
+ <div class="question"><div class="level" id="level">LEVEL 1 · WARM UP</div><div id="question">Get ready!</div><div class="hint" id="hint">Choose the best answer on one of the three lanes.</div></div>
+ <div class="controls">
+  <button class="secondary" onclick="choose(0)">⬅️ A</button><button class="secondary" onclick="choose(1)">B ⬇️</button><button class="secondary" onclick="choose(2)">C ➡️</button>
+  <button class="gold" id="speakBtn">🔊 Read aloud</button><button class="secondary" id="soundBtn">🔔 Sound: ON</button>
+ </div>
+ <div class="footer">Created by T. Badria Alfalahi · Grade 7 · Lesson 3</div>
+</section>
+<aside class="side">
+ <div class="panel"><h2>🎯 Your progress</h2><div style="display:flex;justify-content:space-between;font-weight:800"><span id="progressText">0 / 15</span><span id="percent">0%</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="legend"><div>⭐ Correct answer = 100 points</div><div>🪙 Bonus coin = 10 points</div><div>❤️ Three lives to finish</div></div></div>
+ <div class="panel"><h2>💡 Grammar boost</h2><div class="feedback">🚀 <b>GOING TO</b><br>Use it for plans decided before speaking.<hr>⚡ <b>WILL</b><br>Use it for decisions made at the time of speaking.</div></div>
+ <div class="panel"><h2>📣 Coach says</h2><div class="feedback" id="feedback">You can do it! Read the sentence, then choose the correct lane.</div></div>
+</aside>
+</main>
+<script>
+const questions=[
+{q:"I have a plan. I ______ visit London.",a:["will","am going to","is going to"],c:1,e:"Use am going to for a plan decided before speaking.",l:1},
+{q:"The phone is ringing. I ______ answer it!",a:["will","am going to","are going to"],c:0,e:"Use will for a decision made at the time of speaking.",l:1},
+{q:"She ______ take a small bag, too.",a:["will","are going to","is going to"],c:2,e:"With she, use is going to for a previous plan.",l:1},
+{q:"We ______ visit London. (A plan)",a:["are going to","will","is going to"],c:0,e:"We + are going to describes a plan.",l:1},
+{q:"I'm thirsty. I ______ get some water.",a:["am going to","will","is going to"],c:1,e:"This is a decision made now, so use will.",l:1},
+{q:"He ______ look for it now. (He decided earlier)",a:["will","are going to","is going to"],c:2,e:"He + is going to for a plan decided earlier.",l:2},
+{q:"Choose the correct sentence.",a:["I going to visit London.","I'm going to visit London.","I will going to visit London."],c:1,e:"The correct form is subject + am/is/are + going to + base verb.",l:2},
+{q:"Choose the correct sentence.",a:["I'll see what time it opens.","I seeing what time it opens.","I will to see what time it opens."],c:0,e:"Will + base verb: I'll see.",l:2},
+{q:"Which one is a decision made now?",a:["I'm going to visit the museum.","I'll help you!","She's going to pack."],c:1,e:"I'll help you is a spontaneous decision.",l:2},
+{q:"Which one shows a plan decided before speaking?",a:["I'll have the blue one.","I'm going to visit the museum.","I'll answer the phone."],c:1,e:"A planned visit uses going to.",l:2},
+{q:"Complete: We ______ take a guidebook.",a:["is going to","are going to","will going to"],c:1,e:"We are going to + base verb.",l:3},
+{q:"Complete: She ______ get some sweets.",a:["won't","aren't","am not"],c:0,e:"Won't is the short form of will not.",l:3},
+{q:"What is the negative form of 'I will'?",a:["I don't will","I won't","I not will"],c:1,e:"Will not = won't.",l:3},
+{q:"Choose the correct question form.",a:["Will you visit London?","You will visit London?","Will visit you London?"],c:0,e:"Put will before the subject in a question.",l:3},
+{q:"Which sentence is correct?",a:["She won't take a guidebook.","She won't to take a guidebook.","She don't will take a guidebook."],c:0,e:"After won't, use the base verb without to.",l:3}
+];
+let index=0,score=0,coins=0,lives=3,locked=false,sound=true,answered=0;
+const $=id=>document.getElementById(id);
+function say(text){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}
+function beep(freq=650,dur=.12){if(!sound)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=freq;g.gain.value=.06;o.start();o.stop(c.currentTime+dur);o.onended=()=>c.close()}catch(e){}}
+function render(){let x=questions[index];$('question').textContent=x.q;$('level').textContent=`LEVEL ${x.l} · ${x.l===1?'WARM UP':x.l===2?'RUNNER UP':'CHAMPION'}`;$('roundTag').textContent=`ROUND ${index+1} / ${questions.length}`;x.a.forEach((v,i)=>$('gate'+i).innerHTML=`<small>${['A','B','C'][i]}</small>${v}`);$('score').textContent=score;$('coins').textContent=coins;$('lives').textContent=lives;$('progressText').textContent=`${answered} / ${questions.length}`;$('percent').textContent=Math.round(answered/questions.length*100)+'%';$('bar').style.width=(answered/questions.length*100)+'%';$('feedback').className='feedback';$('feedback').textContent='Choose the correct answer gate. You’ve got this!';locked=false}
+function choose(n){if(locked||$('startScreen').classList.contains('hidden')===false||!$('endScreen').classList.contains('hidden'))return;locked=true;let x=questions[index],ok=n===x.c;answered++;if(ok){score+=100;coins++;score+=10;$('feedback').className='feedback good';$('feedback').textContent='⭐ Correct! '+x.e;$('hint').textContent='Brilliant! +110 points';beep(880,.2);say('Great job! '+x.e);$('runner').textContent='😄🏃🏻‍♀️'}else{lives--;$('feedback').className='feedback bad';$('feedback').textContent='Not quite! '+x.e;$('hint').textContent='Keep going! The correct answer is: '+x.a[x.c];beep(220,.25);say('Try again next time. '+x.e);$('runner').textContent='😮🏃🏻‍♀️'}
+$('score').textContent=score;$('coins').textContent=coins;$('lives').textContent=lives;$('progressText').textContent=`${answered} / ${questions.length}`;$('percent').textContent=Math.round(answered/questions.length*100)+'%';$('bar').style.width=(answered/questions.length*100)+'%';
+if(lives<=0||index===questions.length-1){setTimeout(endGame,2200)}else{setTimeout(()=>{index++;$('runner').textContent='🏃🏻‍♀️';$('hint').textContent='Choose the best answer on one of the three lanes.';render()},2200)}}
+function endGame(){$('endScreen').classList.remove('hidden');$('finalText').textContent=`You scored ${score} points and collected ${coins} coins. ${lives>0?'Amazing running!':'Great effort — practise and try again!'} You answered ${answered} questions.`;say('Run complete! Your score is '+score+' points. Well done!')}
+function start(){index=0;score=0;coins=0;lives=3;answered=0;$('startScreen').classList.add('hidden');$('endScreen').classList.add('hidden');$('runner').textContent='🏃🏻‍♀️';render();say('Welcome to Future Dash. Choose the correct answer lane.')}
+$('startBtn').onclick=start;$('againBtn').onclick=start;$('speakBtn').onclick=()=>say(questions[index].q+'. Option A: '+questions[index].a[0]+'. Option B: '+questions[index].a[1]+'. Option C: '+questions[index].a[2]);
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent='🔔 Sound: '+(sound?'ON':'OFF');beep()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')choose(0);if(e.key==='ArrowDown'||e.key.toLowerCase()==='s')choose(1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')choose(2);if(e.key==='ArrowUp'){$('runner').classList.add('jump');setTimeout(()=>$('runner').classList.remove('jump'),500)}});
+let touchX=null;$('scene').addEventListener('touchstart',e=>touchX=e.changedTouches[0].clientX,{passive:true});$('scene').addEventListener('touchend',e=>{if(touchX===null)return;let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>25)choose(dx<0?0:2);touchX=null},{passive:true});
+render();
+</script>
+</body></html>
